@@ -1,0 +1,23 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    runtime: runc
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--metrics", "127.0.0.1:2000", "run", "--token-file", "/run/secrets/tunnel"]
+    depends_on:
+      agent-sandbox:
+        condition: service_healthy
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    secrets: [tunnel]
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:2000", "ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 15s
+
+secrets:
+  tunnel:
+    file: ./config/tunnel-token

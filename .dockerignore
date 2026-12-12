@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!AGENTS.md
+!image/
+image/*
+!image/prepare-ssh.sh
+!image/sshd_config
+!image/ssh-prepare.conf

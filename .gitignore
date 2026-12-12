@@ -1,0 +1,15 @@
+/config/
+/dist/
+.env
+.env.*
+!.env.example
+*.deb
+*.pem
+*.key
+*id_ed25519*
+*authorized_keys*
+*tunnel-token*
+*.tar
+*.tar.gz
+*.zip
+__pycache__/

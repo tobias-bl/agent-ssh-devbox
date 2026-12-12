@@ -1,0 +1,30 @@
+# Choose an access method separately. The default override binds SSH to loopback.
+name: agent-ssh-devbox
+services:
+  agent-sandbox:
+    image: agent-ssh-devbox:local
+    build: .
+    hostname: agent-ssh-devbox
+    runtime: sysbox-runc
+    restart: unless-stopped
+    stop_signal: SIGRTMIN+3
+    stop_grace_period: 60s
+    volumes:
+      - type: bind
+        source: ./config/authorized_keys
+        target: /etc/agent-access/authorized_keys
+        read_only: true
+        bind:
+          create_host_path: false
+      - workspace:/workspace
+      - ssh-host-keys:/var/lib/agent-ssh
+    healthcheck:
+      test: ["CMD-SHELL", "systemctl is-active --quiet ssh.service && systemctl is-active --quiet docker.service && docker info >/dev/null"]
+      interval: 10s
+      timeout: 7s
+      start_period: 50s
+      retries: 8
+
+volumes:
+  workspace:
+  ssh-host-keys:

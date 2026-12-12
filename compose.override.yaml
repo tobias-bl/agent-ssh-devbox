@@ -1,0 +1,5 @@
+# Default access on the Docker host. Replace with a custom overlay via config/compose.yaml.
+services:
+  agent-sandbox:
+    ports:
+      - "127.0.0.1:${SSH_PORT:-2222}:22"
